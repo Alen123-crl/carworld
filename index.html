@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="min-h-screen bg-blue-100">
+    <h1 class="text-4xl font-bold text-center mb-4 mt-12">Car World</h1>
+<div class="flex mt-6 gap-9 justify-center p-12 ">
+    <div class="bg-white rounded-lg p-12 shadow-lg">
+        <h1 class="text-xl font-semibold text-center text-blue-600 mb-3">Enter Details</h1>
+<form class="max-w-sm mx-auto ">
+    
+  <div class="mb-5">
+    <label for="text" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Car brand</label>
+    <input type="text" id="carbrand" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="car brand" required />
+  </div>
+  <div class="mb-5">
+    <label for="number" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Price</label>
+    <input type="number" id="price" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"placeholder="price"required />
+  </div>
+    <div class="mb-5">
+    <label for="text" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Key</label>
+    <input type="text" id="key" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="key" required />
+  </div>
+  <button onclick="details()"  type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Store records</button>
+</form>
+</div>
+
+<div class="bg-white rounded-lg p-12 shadow-lg">
+    <h1 class="text-xl font-semibold text-center text-blue-600 mb-3">Enter Key to Retrieve Item</h1>
+<form class="max-w-sm mx-auto">
+  <div class="mb-5">
+    <label for="text" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Key</label>
+    <input type="text" id="retrievekey" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="key" required />
+  </div>
+  
+  <p id="output" class="mt-4 text-center text-gray-700 font-medium mb-2"></p>
+  <button onclick="retrieve()" type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Retrieve Records</button>
+</form>
+</div>
+
+
+<div class="bg-white rounded-lg p-12 shadow-lg">
+    <h1 class="text-xl font-semibold text-center text-blue-600 mb-3">Enter Key to Delete Item</h1>
+<form class="max-w-sm mx-auto">
+  <div class="mb-5">
+    <label for="text" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Key</label>
+    <input type="text" id="deletekey" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="key" required />
+  </div>
+   <p id="output1" class="mt-4 text-center text-gray-700 font-medium mb-2"></p>
+
+  <button onclick="deleterecord()" type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Remove Records</button>
+</form>
+
+</div>
+
+</div>
+<div class="flex justify-center mt-6">
+ <button onclick="clearrecord()" type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 ">Clear all Records</button>
+ </div>
+ <script>
+    function details(){
+        const item={
+         brand:carbrand.value,
+         rate:price.value,
+      
+        }
+        const keyval=document.getElementById("key").value;
+        const item1=localStorage.setItem(keyval,JSON.stringify(item));
+        console.log(item1);
+        alert("Records are stored successfully");
+    }
+    function retrieve(){
+        const retrivkey=document.getElementById("retrievekey").value;
+        const data=JSON.parse(localStorage.getItem(retrivkey))
+        if(data){
+document.getElementById("output").textContent=`brand:${data.brand},price:${data.rate}`;
+        }
+        else{
+            document.getElementById("output").textContent=`no record found`;
+        }
+    }
+
+ function deleterecord(){
+
+const deleteitem=document.getElementById("deletekey").value;
+const del1=localStorage.getItem(deleteitem);
+console.log(del1);
+
+if(del1){
+localStorage.removeItem(deleteitem);
+alert("record deleted");
+}
+else{
+    document.getElementById("output1").textContent=`no record to be deleted`;
+}
+ }
+function clearrecord(){
+  localStorage.clear();
+  alert("All records cleared!");
+}
+   
+ </script>
+</body>
+</html>
